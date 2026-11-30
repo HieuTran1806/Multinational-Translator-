@@ -28,7 +28,7 @@ spring:
       enabled: true
 
 server:
-  port: ${PORT:18081}
+  port: ${PORT:8080}
   shutdown: graceful
   error:
     include-stacktrace: never

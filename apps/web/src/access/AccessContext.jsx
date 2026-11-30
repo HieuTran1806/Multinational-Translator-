@@ -85,6 +85,7 @@ export function AccessProvider({ children }) {
 
   // activate(qrToken)
   const activate = useCallback((qrToken) => {
+    clearGrant();
     const pending = pendingRedeems.current.get(qrToken);
     if (pending) return pending;
     const promise = accessApi.redeem(qrToken, getDeviceId()).then((grant) => {

@@ -13,12 +13,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   server: {
+    host: true,
     port: 5174,
     strictPort: true,
     allowedHosts: ['.trycloudflare.com'],
     proxy: {
       '/api': {
-        target: loadEnv(mode, process.cwd(), '').DEV_API_PROXY_TARGET || 'http://127.0.0.1:18080',
+        target: loadEnv(mode, process.cwd(), '').DEV_API_PROXY_TARGET || 'http://127.0.0.1:18081',
         changeOrigin: true,
         configure: (proxy) => proxy.on('proxyReq', (proxyReq) => proxyReq.removeHeader('origin')),
       },
