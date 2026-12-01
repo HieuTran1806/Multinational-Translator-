@@ -43,7 +43,6 @@ export default function LoginPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-earth">Củ Chi Guide · Quản trị</p>
           <h1 className="mt-1 text-2xl font-bold text-forest">Đăng nhập</h1>
         </div>
-        <p className="text-xs text-stone">Tài khoản Admin cần đổi mật khẩu trong vòng 24 giờ kể từ lần đăng nhập đầu trên trình duyệt này.</p>
         {error && <Alert>{error}</Alert>}
         <Field label="Tên đăng nhập" htmlFor="username">
           <input

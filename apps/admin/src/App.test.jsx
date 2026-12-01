@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({ role: 'ADMIN', authenticated: true }));
 vi.mock('./auth/AuthContext.jsx', () => ({
   useAuth: () => ({
     isAuthenticated: state.authenticated,
-    account: { role: state.role, displayName: 'Người dùng kiểm thử' },
+    account: { id: 123, role: state.role, displayName: 'Người dùng kiểm thử' },
     logout: () => {},
   }),
 }));
@@ -47,6 +47,17 @@ describe('route guards', () => {
     renderAt('/pois');
     expect(await screen.findByRole('heading', { name: 'Quản lý POI' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Quản lý POI' })).toBeInTheDocument();
+  });
+
+  it('ADMIN retains route access with an elapsed legacy client-side deadline', async () => {
+    const key = 'tm_admin_password_deadline_123';
+    localStorage.setItem(key, String(Date.now() - 60_000));
+    try {
+      renderAt('/pois');
+      expect(await screen.findByRole('heading', { name: 'Quản lý POI' })).toBeInTheDocument();
+    } finally {
+      localStorage.removeItem(key);
+    }
   });
 
   it('ADMIN cannot open the UC10 account management page', async () => {
