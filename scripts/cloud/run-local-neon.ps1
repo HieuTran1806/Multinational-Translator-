@@ -3,7 +3,7 @@
 # to a JDBC URL (pgJDBC cannot parse the libpq URI scheme).
 # Never prints credentials; secrets stay in environment variables.
 $ErrorActionPreference = "Stop"
-$repo = Split-Path $PSScriptRoot -Parent
+$repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $envFile = Join-Path $repo ".env.local"
 if (-not (Test-Path $envFile)) { throw "Repo-root .env.local not found: $envFile" }
 

@@ -5,7 +5,7 @@ param(
 
 # Default is a read-only preflight. -Execute uploads and verifies objects but never deletes source files or DB rows.
 $ErrorActionPreference = "Stop"
-$repo = Split-Path $PSScriptRoot -Parent
+$repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 . (Join-Path $PSScriptRoot "import-local-env.ps1")
 
 $required = @("R2_ENDPOINT", "R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")

@@ -59,3 +59,10 @@ services/backend/data/
 infra/postgres/data/
 .neon
 node_modules/
+
+# Portable standalone PostgreSQL, credentials and media
+/local-data/
+
+# Source scripts, not generated build artifacts
+!/scripts/build/
+!/scripts/build/build-all.ps1

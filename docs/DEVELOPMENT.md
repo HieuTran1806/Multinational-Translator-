@@ -73,7 +73,7 @@ Mã adapter Google Cloud TTS có trong backend. Để gọi provider thật cầ
 Cấu hình này dùng Neon branch trong file .env.local tại repository root. Đây là kết nối có quyền ghi; không dùng branch production cho thử nghiệm phá hủy.
 
 1. Đặt DATABASE_URL trong root .env.local cùng R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (R2_REGION mặc định auto). Script import toàn bộ biến trong file này; profile local-neon yêu cầu cấu hình R2 cho media storage. Giữ file ngoài Git.
-2. Từ repository root, chạy: powershell -ExecutionPolicy Bypass -File scripts/run-local-neon.ps1
+2. Từ repository root, chạy: powershell -ExecutionPolicy Bypass -File scripts/cloud/run-local-neon.ps1
 3. Script chạy profile local-neon, backend cổng 18081, giữ SSL và không nạp demo seed.
 4. Kiểm tra http://localhost:18081/actuator/health.
 
@@ -182,9 +182,9 @@ Không có workflow CD hoạt động trong .github/workflows tại thời đi�
 
 ### Di chuyển media sang Cloudflare R2
 
-Script scripts/migrate-media-to-r2.ps1 hỗ trợ chuyển object hiện có mà không đổi storage_key:
+Script scripts/cloud/migrate-media-to-r2.ps1 hỗ trợ chuyển object hiện có mà không đổi storage_key:
 
-1. Chạy dry-run: powershell -ExecutionPolicy Bypass -File scripts/migrate-media-to-r2.ps1
+1. Chạy dry-run: powershell -ExecutionPolicy Bypass -File scripts/cloud/migrate-media-to-r2.ps1
 2. Chỉ sau khi preflight đạt và đã xác minh đúng bucket/credentials, mới chạy -Execute.
 3. Script preflight các file local và object R2, upload rồi đọc lại để xác minh SHA-256; không ghi database và không xóa file nguồn.
 4. Chỉ chuyển APP_STORAGE_PROVIDER=r2 sau khi upload/verify đạt; giữ file nguồn tới khi đã kiểm tra Admin upload, User image/audio playback và byte-range seeking trên môi trường đích.

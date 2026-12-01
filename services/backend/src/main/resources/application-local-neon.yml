@@ -1,5 +1,5 @@
 # Local backend talking to the Neon production database.
-# Start via scripts/run-local-neon.ps1, which builds DB_URL/DB_USERNAME/DB_PASSWORD
+# Start via scripts/cloud/run-local-neon.ps1, which builds DB_URL/DB_USERNAME/DB_PASSWORD
 # from the repo-root .env.local DATABASE_URL (postgresql:// URI -> JDBC URL).
 # Fails fast when DB_* are missing: never silently falls back to a local database.
 spring:

@@ -1,6 +1,6 @@
 # Imports approved local runtime settings from the repository-root .env.local without printing values.
 $ErrorActionPreference = "Stop"
-$repoRoot = Split-Path $PSScriptRoot -Parent
+$repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $envFile = Join-Path $repoRoot ".env.local"
 if (-not (Test-Path $envFile)) { throw "Repo-root .env.local not found: $envFile" }
 

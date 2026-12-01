@@ -54,7 +54,7 @@ Nền tảng thuyết minh đa ngôn ngữ trên Web. Hệ thống gồm Web Use
 Cảnh báo: backend local dùng profile local-neon và có quyền ghi vào Neon branch được cấu hình. Xác minh đúng project/branch trước khi chạy thao tác ghi. Không dùng production làm database kiểm thử.
 
 1. Tạo file .env.local ở repository root với DATABASE_URL là PostgreSQL URI của branch được phép dùng và các biến R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (R2_REGION mặc định auto) cho media storage. Script import các biến trong file này vào backend process. Không commit hoặc chia sẻ các giá trị.
-2. Tại repository root, chạy script scripts/run-local-neon.ps1 bằng PowerShell. Script chuyển DATABASE_URL sang cấu hình JDBC và chạy backend ở cổng 18081.
+2. Tại repository root, chạy script scripts/cloud/run-local-neon.ps1 bằng PowerShell. Script chuyển DATABASE_URL sang cấu hình JDBC và chạy backend ở cổng 18081.
 3. Chờ health endpoint tại http://localhost:18081/actuator/health trả trạng thái sẵn sàng.
 4. Mở terminal khác, vào apps/admin, chạy npm ci rồi npm run dev.
 5. Mở http://localhost:5173. Kiểm tra request API đi tới http://localhost:18081 và VITE_USE_MOCK=false.
@@ -105,3 +105,8 @@ Không chạy integration tests trên Neon production, database dùng chung ho�
 - [Development](docs/DEVELOPMENT.md)
 - [Code control cheatsheet](docs/CODE_CONTROL_MAINTENANCE_CHEATSHEET.md)
 - [Neon database cheatsheet](docs/NEON_DATABASE_CHEATSHEET.md)
+
+
+## Chay standalone tren Windows
+
+Double-click `START-LOCAL.cmd` de chay PostgreSQL va media local, khong can tai khoan cloud. Xem [huong dan trien khai standalone](docs/operations/LOCAL_DEPLOYMENT.md).
