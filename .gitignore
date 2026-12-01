@@ -66,3 +66,6 @@ node_modules/
 # Source scripts, not generated build artifacts
 !/scripts/build/
 !/scripts/build/build-all.ps1
+README_GITHUB.md
+graphify-out/
+CLAUDE.md
